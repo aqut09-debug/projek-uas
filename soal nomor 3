@@ -1,0 +1,13 @@
+def bubble_sort_desc(arr):
+    n = len(arr)
+    for i in range(n):
+        for j in range(0, n-i-1):
+            if arr[j] < arr[j+1]:  # besar ke kecil
+                arr[j], arr[j+1] = arr[j+1], arr[j]
+    return arr
+
+angka = [12, 45, 5, 67, 32, 66, 78, 10, 17, 9]
+
+print("Data sebelum sorting:", angka)
+hasil = bubble_sort_desc(angka)
+print("Data setelah sorting (besar ke kecil):", hasil)
