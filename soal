@@ -1,0 +1,51 @@
+from collections import deque
+
+def menu():
+    print("\n===== PROGRAM STACK =====")
+    print("1. Append (tambah kanan)")
+    print("2. AppendLeft (tambah kiri)")
+    print("3. Pop (hapus kanan)")
+    print("4. PopLeft (hapus kiri)")
+    print("5. Clear (hapus semua)")
+    print("6. Keluar")
+    return input("Pilih menu: ")
+
+stack = deque()
+
+while True:
+    pilihan = menu()
+
+    if pilihan == "1":
+        data = input("Masukkan data: ")
+        stack.append(data)
+        print("Stack sekarang:", list(stack))
+
+    elif pilihan == "2":
+        data = input("Masukkan data: ")
+        stack.appendleft(data)
+        print("Stack sekarang:", list(stack))
+
+    elif pilihan == "3":
+        if stack:
+            print("Data yang di-pop:", stack.pop())
+        else:
+            print("Stack kosong!")
+        print("Stack sekarang:", list(stack))
+
+    elif pilihan == "4":
+        if stack:
+            print("Data yang di-pop-left:", stack.popleft())
+        else:
+            print("Stack kosong!")
+        print("Stack sekarang:", list(stack))
+
+    elif pilihan == "5":
+        stack.clear()
+        print("Stack telah dikosongkan.")
+
+    elif pilihan == "6":
+        print("Keluar program...")
+        break
+
+    else:
+        print("Pilihan tidak valid!")
